@@ -5,21 +5,24 @@ const MyNewsContext = createContext();
 const MyNewsProvider = ({ children }) => {
   const [news, setNews] = useState([]);
   const [loader , setLoader] = useState(false)
-  const fetchNewsData = async (url="everything?q=india") => {
-    setLoader(true)
-    try {
-      const apiKey = import.meta.env.VITE_NEWSAPI_KEY;
-      const response = await Api(
-        `https://newsapi.org/v2${url}&apiKey=${apiKey}`,
-      );
-      
-      setLoader(false)
-      return response.data;
-    } catch (error){
-        console.log(error)
-         setLoader(false)
-    }
-  };
+
+const fetchNewsData = async (url = "search?keywords=india") => {
+  setLoader(true);
+
+  try {
+    const response = await Api.get(`/${url}`);
+
+    setNews(response.data.news || []);
+
+    return response.data;
+  } catch (error) {
+    console.log("API Error:", error.response?.data || error.message);
+    setNews([]);
+    return null;
+  } finally {
+    setLoader(false);
+  }
+};
 
   const Value = {
     news,

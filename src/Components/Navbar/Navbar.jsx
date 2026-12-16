@@ -6,16 +6,24 @@ import { UseMyNewsContext } from "../../ContextAPI/NewsContext";
 const Navbar = ({className}) => {
   const {setNews , fetchNewsData} = UseMyNewsContext();
   let timer = null;
-   function SearchHandle(e){
-    const searchValue  =  e.target.value;
-    if(!searchValue) return nulll
-    clearTimeout(timer);
-    timer = setTimeout(async ()=>{
-       const data = await fetchNewsData(`/everything/?q=${searchValue}`);
-       setNews(data.articles);
-    },1000)
-  
+ 
+function SearchHandle(e) {
+  const searchValue = e.target.value.trim();
+
+  clearTimeout(timer);
+
+  if (!searchValue) {
+    setNews([]);
+    return;
   }
+
+  timer = setTimeout(async () => {
+    await fetchNewsData(
+      `search?keywords=${encodeURIComponent(searchValue)}`
+    );
+  }, 1000);
+}
+
   return (
     <>
     <section className={`Header_section bg-[#fefefe] shadow-sm ${className}`}>

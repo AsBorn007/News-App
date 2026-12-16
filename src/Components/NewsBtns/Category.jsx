@@ -1,3 +1,4 @@
+
 import React from "react";
 import Wrapper from "../Wrapper/Wrapper";
 import style from "/src/Css/button.module.css";
@@ -14,32 +15,33 @@ const Category = ({ className }) => {
     "technology",
   ];
 
-  const { setNews, fetchNewsData } = UseMyNewsContext();
+  const { fetchNewsData } = UseMyNewsContext();
 
   const handleTagTabs = async (e) => {
-    const CatValue =  e.target.value
-    const data = await fetchNewsData(`/everything/?q=${CatValue}`);
-    setNews(data.articles);
+    const CatValue = e.currentTarget.value;
+
+    await fetchNewsData(
+      `latest-news?category=${CatValue}&language=en`
+    );
   };
+
   return (
-    <div className={`${className} bg-[#fefefe]  pt-1 pb-1`}>
+    <div className={`${className} bg-[#fefefe] pt-1 pb-1`}>
       <Wrapper>
         <div
           className={`tnsCollection mt-8 mb-6 w-full overflow-x-auto ${style.scrollBar_none}`}
         >
           <div className="flex w-max min-w-full justify-center gap-4 px-4">
-            {Categories.map((CategoriesItem, CategoriesIndex) => {
-              return (
-                <button
-                 value={CategoriesItem}
-                  onClick={handleTagTabs}
-                  key={CategoriesIndex}
-                  className="btn btn-primary bg-[#1c2f49] shrink-0 whitespace-nowrap"
-                >
-                  {CategoriesItem.toUpperCase()}
-                </button>
-              );
-            })}
+            {Categories.map((CategoriesItem) => (
+              <button
+                value={CategoriesItem}
+                onClick={handleTagTabs}
+                key={CategoriesItem}
+                className="btn btn-primary bg-[#1c2f49] shrink-0 whitespace-nowrap"
+              >
+                {CategoriesItem.toUpperCase()}
+              </button>
+            ))}
           </div>
         </div>
       </Wrapper>
