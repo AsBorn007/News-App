@@ -10,7 +10,7 @@ const MyNewsProvider = ({ children }) => {
     try {
       const apiKey = import.meta.env.VITE_NEWSAPI_KEY;
       const response = await Api(
-        `https://newsapi.org/v2/${url}&apiKey=${apiKey}`,
+        `https://newsapi.org/v2${url}&apiKey=${apiKey}`,
       );
       
       setLoader(false)
